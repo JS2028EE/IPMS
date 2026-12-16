@@ -27,6 +27,9 @@ The ESP32 is intended for monitoring and telemetry. Essential source-selection b
 | `experiments/02-esp32c3-serial-adc-baseline/` | USB serial and GPIO0 baseline tests |
 | `experiments/03-adc-rc-filtering/` | 104 capacitor A/B stability experiment |
 | `experiments/05-filtered-5v-divider/` | Proposed 5 V divider with 100 nF filtering |
+| `firmware/README.md` | ESP32-C3 firmware index and setup notes |
+| `firmware/adc_gpio0_diagnostic/` | GPIO0 ADC diagnostic sketch |
+| `firmware/voltage_divider_5v_2to1/` | Proposed firmware for the equal-resistor 5 V divider |
 | `inputs/README.md` | Test inputs, measurement records, and bench-supply notes |
 | `docs/FUTURE_EXPERIMENTS.md` | Planned experiments and validation roadmap |
 | `docs/LIMITATIONS_AND_RISKS.md` | Current unknowns, limitations, and safe test practices |
