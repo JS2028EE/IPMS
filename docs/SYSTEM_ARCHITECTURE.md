@@ -65,6 +65,19 @@ The ESP32-C3 may:
 
 The system's essential source-selection function should remain operational if the ESP32 is disconnected, rebooting, or running faulty firmware.
 
+### G. Measurement filtering and software verification
+
+The proposed measurement path has two filtering layers:
+
+1. **Analog layer:** a resistor divider scales the source voltage. A capacitor from the ADC node to ground provides an RC low-pass filter.
+2. **Digital layer:** the ESP32-C3 collects repeated ADC samples, uses a median or average as appropriate, and keeps a bounded rolling buffer.
+
+A slower verification layer may compare representative values over 30- or 60-second windows. These are initial design intervals, not finalized requirements. The live voltage reading should remain distinguishable from a slower verified status.
+
+Battery voltage is not automatically battery percentage. State-of-charge estimation must use the selected battery chemistry and cell count, manufacturer discharge data, and relevant operating conditions. A suitable fuel-gauge IC or coulomb-counting approach may be evaluated if greater SoC accuracy is required.
+
+See [Battery Monitoring and Measurement Logic](BATTERY_MONITORING_LOGIC.md).
+
 ## 3. Electrical interface rules
 
 - Confirm the exact ESP32-C3 board pinout and ADC capabilities before assigning pins.
@@ -73,6 +86,7 @@ The system's essential source-selection function should remain operational if th
 - Account for ADC attenuation range, calibration, input impedance, sampling behavior, and RC settling.
 - Protect sensing inputs against transients and wiring mistakes.
 - Do not connect two power sources directly together; the final switching design must prevent unsafe back-feed.
+- A bench-supply current limit is a maximum-current setting; it does not set or guarantee a safe ADC input voltage.
 
 ## 4. Open architecture decisions
 
