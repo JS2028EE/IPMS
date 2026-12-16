@@ -4,14 +4,14 @@ This folder records test-source conditions and measurement inputs. Keep bench-su
 
 ## Known test inputs
 
-### Experiment 01 theoretical divider
+### Experiment 01 — theoretical 5 V divider
 - Input voltage: 5.0 V.
 - R1: 10 kΩ.
 - R2: 10 kΩ.
 - Calculated divider current: 0.25 mA.
 - Calculated output: 2.5 V.
 
-### Experiment 04 ADC stability divider
+### Experiment 03 — ADC stability divider
 - Source: ESP32-C3 3V3 output (nominal 3.3 V; not independently measured).
 - Upper resistor: 10 kΩ.
 - Lower resistor: 10 kΩ.
@@ -19,13 +19,25 @@ This folder records test-source conditions and measurement inputs. Keep bench-su
 - Theoretical divider current: 0.165 mA.
 - Capacitor condition: 104 ceramic, 100 nF, from GPIO0 to GND.
 
-## Bench supply notes — not yet validated
+### Experiment 05 — proposed filtered 5 V divider
+- Input: 5.0 V nominal.
+- R1: 10 kΩ.
+- R2: 10 kΩ.
+- C1: 100 nF ceramic, marking 104, from ADC node to common ground.
+- Calculated divider output: 2.50 V.
+- Calculated divider current: 0.25 mA.
+- Calculated resistor power: 0.625 mW per resistor.
+- Calculated RC time constant: 0.50 ms.
+- Calculated cutoff frequency: approximately 318.3 Hz.
+- Status: calculation/design proposal only; physical test and ADC-range verification remain outstanding.
+
+## Bench-supply notes — not yet validated
 
 The builder reported a supply display in one configuration of approximately 0.130 V, 0.100 A, and 0.013 W, and later reported that readings appeared after changing the current-limit setting to approximately 110 mA.
 
 The exact wiring, supply model, voltage setpoint, CV/CC state, and actual load current for these observations have not yet been confirmed. These are recorded as observations, not as a verified operating requirement.
 
-The current-limit setting does not force the circuit to consume that current. A passive divider made from two 10 kΩ resistors at 3.3 V theoretically draws only 0.165 mA. The apparent 110 mA requirement therefore needs investigation before any conclusion is drawn.
+The current-limit setting does not force the circuit to consume that current. A passive 5 V divider made from two 10 kΩ resistors theoretically draws only 0.25 mA. A 10 mA current limit is a reasonable initial ceiling for the divider-only test, but it is not an ADC safety limit. If the ESP32 is also powered from the bench supply, its load current is separate and must be considered. Keep the board USB-powered for the initial divider-only test unless its external power path has been verified.
 
 ## Required log for future bench-supply tests
 
