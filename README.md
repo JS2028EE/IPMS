@@ -21,10 +21,12 @@ The ESP32 is intended for monitoring and telemetry. Essential source-selection b
 |---|---|
 | `docs/PROJECT_OVERVIEW.md` | Project purpose, scope, status, and design principles |
 | `docs/SYSTEM_ARCHITECTURE.md` | Planned functional blocks and signal flow |
+| `docs/BATTERY_MONITORING_LOGIC.md` | Proposed ADC filtering, verification, and SoC estimation |
 | `experiments/README.md` | Experiment index and documentation standard |
 | `experiments/01-voltage-divider/` | Divider theory and calculations |
 | `experiments/02-esp32c3-serial-adc-baseline/` | USB serial and GPIO0 baseline tests |
 | `experiments/03-adc-rc-filtering/` | 104 capacitor A/B stability experiment |
+| `experiments/05-filtered-5v-divider/` | Proposed 5 V divider with 100 nF filtering |
 | `inputs/README.md` | Test inputs, measurement records, and bench-supply notes |
 | `docs/FUTURE_EXPERIMENTS.md` | Planned experiments and validation roadmap |
 | `docs/LIMITATIONS_AND_RISKS.md` | Current unknowns, limitations, and safe test practices |
@@ -42,6 +44,8 @@ The ESP32 is intended for monitoring and telemetry. Essential source-selection b
 ## Current experimental finding
 
 With two equal 10 kΩ resistors from the board's 3V3 output to ground, the theoretical midpoint is 1.65 V. In one preliminary comparison, a 104-marked ceramic capacitor (100 nF) from GPIO0 to ground reduced the observed voltage range from 45 mV to 3 mV across the two reported sample sets. This is preliminary evidence from sequential samples, not a completed accuracy or noise characterization.
+
+A separate 5 V divider design using two 10 kΩ resistors and a 100 nF capacitor has been calculated but has not yet been physically tested. Its theoretical midpoint is 2.50 V; the ESP32-C3 ADC range must be verified before connection.
 
 ## Start here
 
