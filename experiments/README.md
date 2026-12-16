@@ -5,13 +5,20 @@ Experiments are kept separate so each result has a clear objective, circuit, set
 | ID | Experiment | Status |
 |---|---|---|
 | 01 | Basic resistor voltage divider | Theory/calculations completed |
-| 01B | Divider scaling for ESP32-C3 ADC | Proposed calculation; not yet fully validated as a 5 V input test |
-| 02 | ESP32-C3 USB serial communication | Serial output verified |
-| 03 | GPIO0 ADC baseline behavior | Grounded/floating/high-input observations recorded |
-| 04 | ADC stability with and without 100 nF capacitor | Preliminary A/B comparison completed |
-| 05 | Bench-supply input-voltage sweep | Planned; wiring and current observations need verification |
-| 06 | Repeated RC filter A/B characterization | Planned |
-| 07 | ADC calibration and error characterization | Planned |
+| 01B | Divider scaling options for ESP32-C3 ADC | Proposed calculations; final ratio requires ADC-range verification |
+| 02 | ESP32-C3 USB serial communication and GPIO0 ADC baseline | Serial verified; floating, grounded, and saturated-input observations recorded |
+| 03 | ADC stability with and without 100 nF capacitor | Preliminary A/B comparison completed using the 3V3-powered equal-resistor divider |
+| 04 | Bench-supply observations and test setup | Initial observations recorded; supply wiring/current interpretation unresolved |
+| 05 | 5 V filtered voltage divider | Calculations recorded; physical test not yet completed |
+| 06 | Bench-supply input-voltage sweep | Planned |
+| 07 | Repeated capacitor A/B characterization | Planned |
+| 08 | ADC calibration and error characterization | Planned |
+| 09 | Divider loading and resistor tolerance | Planned |
+| 10 | Power-up, disconnection, and fault behavior | Planned |
+| 11 | Hardware voltage-threshold decision | Planned |
+| 12 | Source-switching prototype | Planned |
+| 13 | Output verification and ESP32 telemetry | Planned |
+| 14 | PCB design and validation | Planned |
 
 ## Experiment record template
 
