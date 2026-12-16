@@ -11,6 +11,8 @@
 7. The bench supply's apparent need for a 110 mA current-limit setting is unresolved. No minimum operating current has been established.
 8. Battery chemistry, safe cutoff thresholds, charge/discharge limits, and protection strategy are not finalized.
 9. No complete power-switching stage or validated IPMS PCB is documented as built.
+10. The proposed 5 V divider using two 10 kΩ resistors produces a theoretical ADC-node voltage of 2.50 V. This is near the upper end of the ESP32-C3 ADC measurement range at high attenuation; exact chip/board specifications and ADC configuration must be checked before connection.
+11. Battery voltage is not itself a percentage. Any state-of-charge value requires a battery-specific estimate and calibration approach.
 
 ## Current/limit terminology
 
@@ -22,17 +24,19 @@
 
 For a passive 3.3 V divider made from two 10 kΩ resistors:
 
-[
-I=rac{3.3V}{20kOmega}=0.165mA
-]
+`I=3.3V/20kΩ=0.165mA`
 
-For the proposed 5 V divider with 20 kΩ upper resistance and 10 kΩ lower resistance:
+For the earlier proposed 5 V divider with 20 kΩ upper resistance and 10 kΩ lower resistance:
 
-[
-I=rac{5V}{30kOmega}=0.167mA
-]
+`I=5V/30kΩ≈0.167mA`
 
-A 10 mA current limit should be ample for either passive divider alone. If the supply appears to require a much higher limit, verify what else is connected, whether the ESP32 is USB-powered, the supply's CV/CC state, and the actual wiring. Do not keep increasing the current limit to force readings.
+For the current Experiment 05 proposal with two 10 kΩ resistors across 5 V:
+
+`I=5V/20kΩ=0.25mA`
+
+A 10 mA current limit should be ample for any of these passive dividers by themselves. If the supply appears to require a much higher limit, verify what else is connected, whether the ESP32 is USB-powered, the supply's CV/CC state, and the actual wiring. Do not keep increasing the current limit to force readings.
+
+**Important:** The current limit protects against excessive supply current; it does not establish a safe ADC voltage. ADC voltage range, absolute-maximum pin voltage, and current limit are separate specifications.
 
 ## Safe bench practices
 
@@ -40,6 +44,7 @@ A 10 mA current limit should be ample for either passive divider alone. If the s
 - Keep the ESP32-C3 USB-powered during the passive divider test unless the board's power path has been verified.
 - Do not connect USB and external power to board power pins simultaneously unless the board design explicitly supports it.
 - Never apply 5 V directly to GPIO0.
+- Before connecting the Experiment 05 divider output to the ADC, verify that 2.50 V is within the documented measurement range for the selected ADC attenuation and leaves suitable headroom. Measure the divider node first.
 - Use a common ground for non-isolated voltage sensing.
 - Check breadboard rail continuity; some rails are split.
 - A capacitor can reduce some signal variation but cannot repair a loose connection, incorrect breadboard row, wrong pin, or missing ground.
